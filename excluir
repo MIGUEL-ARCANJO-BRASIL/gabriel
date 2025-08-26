@@ -1,0 +1,20 @@
+<?php
+include_once "conexao.php";
+
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+
+    $sql = "DELETE FROM aluno WHERE id = :id";
+    $stmt = $conectar->prepare($sql);
+    $stmt->bindParam(':id', $id);
+
+    if ($stmt->execute()) {
+        header("Location: listfofinhos.php?msg=excluido");
+        exit;
+    } else {
+        echo "Erro ao excluir.";
+    }
+} else {
+    echo "ID não informado.";
+}
+?>
